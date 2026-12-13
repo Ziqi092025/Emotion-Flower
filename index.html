@@ -1,5 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Emotional Garden · Ziqi Liu</title><style>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>情绪花园 · 刘子琪</title><style>
 *{box-sizing:border-box}body{--ink:#254f43;--paper:#fcfaf1;--line:#bbc5ae;--muted:#53685c;margin:0 auto;padding:0 4vw;background:var(--paper);color:var(--ink);font:18px/1.45 Georgia,serif;max-width:1800px}
 body.dusk{--ink:#f4e7c9;--paper:#202e38;--line:#687279;--muted:#d0cfbd}
 header,nav,.row,footer,.options,header b,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -26,22 +26,22 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);wid
 [hidden]{display:none!important}.close{font:26px Arial;padding:0 8px}#message{min-height:20px}
 @media(max-width:850px){body{padding:0 5vw}main{display:flex;flex-direction:column;gap:18px;padding:20px 0}main section{width:100%;max-width:570px}header b{font-size:19px;gap:5px}header svg{width:25px}nav{gap:3px}nav button{font-size:13px;padding:7px 3px}header{padding:12px 0}h1{font-size:clamp(33px,8.5vw,48px);margin:5px 0 13px}h1 br{display:none}.options button{font-size:14px}.options{margin-bottom:18px}.tools{margin:7px 0 0}p{margin:10px 0}footer{font-size:12px}header b svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head>
-<body><header><b><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 38V16M20 35Q9 34 5 24Q15 23 20 35M20 30Q32 29 34 19Q24 19 20 30M20 18Q2 16 8 4Q15 3 16 10Q15 0 21 1Q27 2 24 10Q35 1 33 11Q31 18 20 18"/></svg>Ziqi Liu</b>
-<nav><button id="light"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M11 3A9 9 0 1 0 21 14A10 10 0 0 1 11 3Z"/></svg><span>Dusk</span></button><button id="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6Q7 2 2 4V19Q8 17 12 21Q16 17 22 19V4Q17 2 12 6V21"/></svg>My flowers</button></nav></header>
+h1,h2,header b{font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.045em;line-height:1.25;font-style:normal}h1 i{font-style:normal}h2{font-size:34px}textarea{font-size:16px}.note,.label,small{font-size:13px}footer{font-size:12px}</style></head>
+<body><header><b><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 38V16M20 35Q9 34 5 24Q15 23 20 35M20 30Q32 29 34 19Q24 19 20 30M20 18Q2 16 8 4Q15 3 16 10Q15 0 21 1Q27 2 24 10Q35 1 33 11Q31 18 20 18"/></svg>刘子琪</b>
+<nav><button id="light"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M11 3A9 9 0 1 0 21 14A10 10 0 0 1 11 3Z"/></svg><span>黄昏</span></button><button id="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6Q7 2 2 4V19Q8 17 12 21Q16 17 22 19V4Q17 2 12 6V21"/></svg>我的花</button></nav></header>
 <main><section><div id="garden"><canvas width="1600" height="1380" aria-hidden="true"></canvas><div id="plants"></div></div>
-<div class="tools"><button id="prev" aria-label="Previous meadow">←</button><span class="note" style="margin:0" id="hint">Choose a flower to read its memory</span><button id="next" aria-label="Next meadow">→</button></div></section>
-<section><small>Private herbarium</small><h1>The Emotional <br><i>Garden</i></h1><p>How are you feeling today?</p><div class="options" aria-label="Choose a feeling"></div>
-<form><div class="row"><label for="memory" class="label">A memory to keep</label><small id="count">0 / 180</small></div>
-<textarea id="memory" maxlength="180" required placeholder="Today I noticed…"></textarea>
-<button class="solid">Plant a flower <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M4 3H15V14" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></form><p class="note" role="status" id="message">Your memories stay in this browser.</p></section></main>
-<footer><span>The Emotional Garden</span><span id="total"></span></footer>
-<dialog><div class="row"><small id="tag"></small><button class="close" aria-label="Close">×</button></div><div id="details"></div></dialog>
+<div class="tools"><button id="prev" aria-label="上一片花田">←</button><span class="note" style="margin:0" id="hint">点一朵花，读一段回忆</span><button id="next" aria-label="下一片花田">→</button></div></section>
+<section><small>私人花册</small><h1>情绪<i>花园</i></h1><p>今天的心情，像哪一朵花？</p><div class="options" aria-label="选择心情"></div>
+<form><div class="row"><label for="memory" class="label">想留下的回忆</label><small id="count">0 / 180</small></div>
+<textarea id="memory" maxlength="180" placeholder="今天，有件小事想记下来……"></textarea>
+<button class="solid">种下一朵花 <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M4 3H15V14" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></form><p class="note" role="status" id="message">回忆只保存在当前浏览器中。</p></section></main>
+<footer><span>情绪花园</span><span id="total"></span></footer>
+<dialog><div class="row"><small id="tag"></small><button class="close" aria-label="关闭">×</button></div><div id="details"></div></dialog>
 <script>
-const $=s=>document.querySelector(s),key="zl-emotional-garden",moods=['Calm','Joy','Tenderness','Longing'],tones=[['#234da2','#9bcff2'],['#d98411','#ffdf69'],['#bc4160','#ffb6a8'],['#633e92','#d6ade8']];
+const $=s=>document.querySelector(s),key="zl-emotional-garden",moods=['平静','喜悦','温柔','思念'],tones=[['#234da2','#9bcff2'],['#d98411','#ffdf69'],['#bc4160','#ffb6a8'],['#633e92','#d6ade8']];
 let selected=0,page=0,dusk=false,flowers=[],stored=true;
 try{let data=JSON.parse(localStorage.getItem(key));if(Array.isArray(data))flowers=data}catch{stored=false}
-const seeds=['A quiet train ride.','A table set for two.','A handwritten letter.','Rain on the window.','The sea before breakfast.','The first warm day.'].map((t,i)=>({t,m:i%4,example:true}));
+const seeds=['火车穿过一片田野，车厢里很安静。','推开门，桌上已经摆好了两副碗筷。','信封里夹着一朵压平的小花。','雨点落在窗上，忽然很想听听你的声音。','吃早饭前，去海边走了一小段路。','今年第一次，出门不用穿外套了。'].map((t,i)=>({t,m:i%4,example:true}));
 const random=n=>()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296};
 function landscape(){
  const ctx=$('canvas').getContext('2d'),r=random(75);
@@ -100,53 +100,53 @@ function render(fresh=false){
  stems+='<g transform="translate('+(-20+3*a)+' '+d+') scale('+(a%2?-1:1)+' 1)"><path d="M0 0 Q-29 -62 -89 -64 Q-74 0 0 0" fill="'+(a%2?'#42663d':'#577e40')+'"/><path d="M0 0 Q-51 -23 -85 -62" fill="none" stroke="#b3b96a" stroke-width="1.4"/></g>'
  }
  stems+='</g>';
- buttons+='<button aria-label="'+moods[f.m]+' flower '+(i+1)+'" class="bud'+(fresh&&i===all.length-1?' new':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+size+'%" onclick="readFlower('+i+')"><div class="sway" style="animation-delay:-'+i*1.36+'s">'+bloom(f.m,i)+'</div></button>'
+ buttons+='<button aria-label="'+moods[f.m]+ '的花 '+(i+1)+'" class="bud'+(fresh&&i===all.length-1?' new':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+size+'%" onclick="readFlower('+i+')"><div class="sway" style="animation-delay:-'+i*1.36+'s">'+bloom(f.m,i)+'</div></button>'
  });
  $('#plants').innerHTML='<svg viewBox="0 0 800 690" aria-hidden="true">'+stems+'</svg>'+buttons;
  $('#prev').hidden=$('#next').hidden=pages===1;
- $('#hint').textContent=pages===1?'Choose a flower to read its memory':'Meadow '+(page+1)+' of '+pages;
+ $('#hint').textContent=pages===1?'点一朵花，读一段回忆':'第 '+(page+1)+' / '+pages+' 片花田';
  $('#prev').disabled=page===0;$('#next').disabled=page===pages-1;
- $('#total').textContent=flowers.length+' planted by you · 6 examples'
+ $('#total').textContent=flowers.length+' 朵亲手种下 · 6 朵示例'
 }
 function persist(){
  try{localStorage.setItem(key,JSON.stringify(flowers));stored=true}catch{stored=false}
- $('#message').textContent=stored?'Your memories stay in this browser.':'Storage unavailable. Changes only last until you leave.'
+ $('#message').textContent=stored?'回忆只保存在当前浏览器中。':'无法保存，离开页面后回忆会消失。'
 }
 const dialog=$('dialog'),details=$('#details');
 function openDialog(tag){$('#tag').textContent=tag;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
 function readFlower(i){
  const f=seeds.concat(flowers)[i];
- details.innerHTML=bloom(f.m,i)+'<p></p><div class="row"><button id="return">Back to garden</button><button id="remove">Remove</button></div>';
+ details.innerHTML=bloom(f.m,i)+'<p></p><div class="row"><button id="return">回到花园</button><button id="remove">删除</button></div>';
  $('#details p').textContent=f.t;
  $('#return').onclick=()=>{page=Math.floor(i/9);dialog.close();render()};
  $('#remove').hidden=!!f.example;
  $('#remove').onclick=()=>{
-  $('#remove').textContent='Confirm removal';
+  $('#remove').textContent='确认删除';
   $('#remove').onclick=()=>{flowers.splice(i-6,1);persist();dialog.close();render()}
  };
- openDialog(moods[f.m]+(f.example?' · Example':f.date?' · '+f.date:''))
+ openDialog(moods[f.m]+(f.example?' · 示例':f.date?' · '+f.date:''))
 }
 $('#book').onclick=()=>{
- details.innerHTML='<h2>My flowers</h2>';
- if(!flowers.length)details.insertAdjacentHTML('beforeend','<p>Your first flower will appear here.</p>');
+ details.innerHTML='<h2>我的花</h2>';
+ if(!flowers.length)details.insertAdjacentHTML('beforeend','<p>种下第一朵花，就能在这里重读你的回忆。</p>');
  flowers.forEach((f,j)=>{
  const b=document.createElement('button');b.className='entry';b.innerHTML=bloom(f.m,j+6)+'<span></span>';b.lastChild.textContent=f.t;b.onclick=()=>readFlower(j+6);details.append(b)
  });
- openDialog('Private herbarium')
+ openDialog('私人花册')
 };
 $('.close').onclick=()=>dialog.close();
 $('.options').innerHTML=moods.map((m,i)=>'<button aria-pressed="'+(i===0)+'">'+bloom(i,i)+m+'</button>').join('');
 [...$('.options').children].forEach((el,i)=>el.onclick=()=>{selected=i;for(let b of $('.options').children)b.setAttribute('aria-pressed',String(b===el))});
-$('#light').onclick=()=>{dusk=!dusk;document.body.classList.toggle('dusk',dusk);$('#light span').textContent=dusk?'Daylight':'Dusk';landscape()};
+$('#light').onclick=()=>{dusk=!dusk;document.body.classList.toggle('dusk',dusk);$('#light span').textContent=dusk?'白天':'黄昏';landscape()};
 $('#next').onclick=()=>{page++;render()};$('#prev').onclick=()=>{page--;render()};
 const input=$('#memory');
 input.oninput=()=>{$('#count').textContent=input.value.length+' / 180';input.setCustomValidity('')};
 $('form').onsubmit=e=>{
- e.preventDefault();let t=input.value.trim();if(!t){input.setCustomValidity('Write a memory first.');input.reportValidity();return}
- flowers.push({m:selected,t,date:new Date().toLocaleDateString('en-GB',{month:'short',day:'numeric',year:'numeric'})});
+ e.preventDefault();let t=input.value.trim();if(!t){input.setCustomValidity('先写下一段回忆吧。');input.reportValidity();return}
+ flowers.push({m:selected,t,date:new Date().toLocaleDateString('zh-CN',{month:'short',day:'numeric',year:'numeric'})});
  persist();input.value='';input.oninput();page=Math.floor((flowers.length+5)/9);render(true);
- if(stored)$('#message').textContent='Your '+moods[selected].toLowerCase()+' flower is here. Saved in this browser.';
+ if(stored)$('#message').textContent='种下了一朵代表「'+moods[selected]+'」的花。回忆已保存在当前浏览器中。';
  if($('#garden').getBoundingClientRect().top<0)$('#garden').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'center'})
 };
-page=Math.floor((flowers.length+5)/9);landscape();render();
+page=Math.floor((flowers.length+5)/9);landscape();render();if(!stored)$('#message').textContent='无法保存，离开页面后回忆会消失。'
 </script></body></html>
