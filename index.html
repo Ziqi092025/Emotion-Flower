@@ -1,24 +1,152 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Emotional Garden · Ziqi Liu</title><style>
-:root{--i:#294f41;--b:#faf7ed;--a:#b14d48}*{box-sizing:border-box}body{margin:auto;padding:0 5vw 4vh;background:var(--b);color:var(--i);font:18px/1.48 Georgia,serif;max-width:1750px}header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid currentColor;margin-bottom:4vh}header b{font:italic 23px Georgia}small,header span,label{font:12px/1.6 Arial;letter-spacing:.13em;text-transform:uppercase}h1,h2{font:normal clamp(44px,5.7vw,106px)/.98 Georgia;letter-spacing:-.055em;margin:0 0 22px}h2{font-size:clamp(29px,3vw,56px)}p{max-width:52ch}button,input,select,textarea{font:15px/1.3 Arial;border:1px solid currentColor;background:transparent;color:inherit;padding:12px 15px;border-radius:3px;max-width:100%}button{cursor:pointer}button:hover,button.on,.solid{background:var(--i);color:var(--b);border-color:var(--i)}button:disabled{opacity:.45;cursor:default}button.solid:hover{background:var(--a);color:var(--b)}input,textarea,select{width:100%;margin:6px 0 12px;background:var(--b)}input[type=range]{padding:0;accent-color:var(--i)}.split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:5vw;align-items:center}svg,canvas{display:block;width:100%}.bar{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0}.note{font:14px/1.55 Arial;opacity:.82}dialog{max-width:min(92vw,580px);padding:30px;background:var(--b);color:var(--i);border:1px solid}dialog::backdrop{background:#13182c88}button:focus-visible{outline:3px solid var(--a);outline-offset:3px}@media(max-width:760px){.split{grid-template-columns:1fr;gap:22px}header{margin-bottom:24px;padding:14px 0}header span{font-size:10px}body{font-size:16px}h1{font-size:43px}.bar{gap:6px}button{padding:11px}}
-.stem{animation:sway 7s infinite ease-in-out alternate}.bloom{cursor:pointer;transition:transform .4s}.bloom:hover{transform:scale(1.16)}@keyframes sway{from{transform:rotate(-2deg)}to{transform:rotate(2deg)}}@media(prefers-reduced-motion:reduce){.stem{animation:none}}dialog h2{overflow-wrap:anywhere}</style><header><b>Ziqi Liu</b><span>A private herbarium</span></header>
-<div class="split"><section><small id="count"></small><div id="meadow"></div><p class="note">Touch a flower to read its memory.</p></section><section><h1>The Emotional<br><i>Garden</i></h1><p>What would you like to leave here today?</p><div class="bar" id="mood"></div><label for="memory">A small memory</label><textarea id="memory" maxlength="180" rows="3" placeholder="The sunlight on my desk…"></textarea><button class="solid" id="plant">Plant a flower ↗</button><p class="note" id="privacy">Your flowers stay in this browser. The first six are examples.</p></section></div><dialog><small></small><h2 style="margin-top:15px"></h2><button id="close">Close</button> <button id="remove">Remove flower</button></dialog><script>
-const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],rand=n=>Math.floor(Math.random()*n),key="zl-emotional-garden",save=v=>{try{localStorage.setItem(key,JSON.stringify(v));return true}catch{return false}},load=()=>{try{return JSON.parse(localStorage.getItem(key))}catch{return null}},download=(name,data,type)=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)};
-
-let flowers=load()||[],m=0,selected;
-const moods=['Calm','Joy','Tenderness','Longing'],tones=['#456eab','#de9426','#d26d88','#816996'],seeds=['A quiet train ride.','A table set for two.','A handwritten letter.','Rain on the window.','The sea before breakfast.','The first warm day.'].map((t,i)=>({t,m:i%4}));
-function controls(){ $('#mood').innerHTML=moods.map((v,i)=>`<button style="border-bottom:4px solid ${tones[i]}" class="${i==m?'on':''}" onclick="m=${i};controls()">${v}</button>`).join('')}
-function render(){
- const list=seeds.concat(flowers);
- $('#count').textContent=list.length+' blooms';
- let s='<svg viewBox="0 0 600 620" xmlns="http://www.w3.org/2000/svg"><circle cx="302" cy="295" r="276" fill="#e5eadc"/><circle cx="413" cy="154" r="70" fill="#fff4ce"/>';
- list.forEach(({m},i)=>{
- const x=70+(i*193)%459,y=108+(i*137)%320,n=[6,13,5,9][m];
- s+=`<g tabindex="0" role="button" aria-label="${moods[m]} flower ${i+1}" onclick="readFlower(${i})" onkeydown="if(event.key=='Enter'||event.key==' ')readFlower(${i})" transform="translate(${x} ${y})"><g class="stem" style="transform-origin:0px ${574-y}px;animation-delay:-${i*1.3}s"><path d="M0 0 Q-32 120 0 ${574-y}" stroke="#52765c" fill="none" stroke-width="2"/><path fill="#55795c" opacity=".8" d="M-12 118Q-65 107 -79 60Q-23 70 -12 118M-12 142Q-10 78 54 81Q28 129 -12 142"/><g class="bloom">`;
- for(let j=0;j<n;j++)s+=`<ellipse cy="-24" rx="${n>10?8:19}" ry="${28+4*Math.sin(i+j)}" transform="rotate(${360*j/n+i*27})" fill="${tones[m]}" opacity=".73"/>`;
- s+='<circle r="12" fill="#f7d779"/><circle r="6" fill="#86442a"/></g></g></g>'
- });$('#meadow').innerHTML=s+'</svg>'
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Emotional Garden · Ziqi Liu</title><style>
+*{box-sizing:border-box}body{--ink:#254f43;--paper:#fcfaf1;--line:#bbc5ae;--muted:#53685c;margin:0 auto;padding:0 4vw;background:var(--paper);color:var(--ink);font:18px/1.45 Georgia,serif;max-width:1800px}
+body.dusk{--ink:#f4e7c9;--paper:#202e38;--line:#687279;--muted:#d0cfbd}
+header,nav,.row,footer,.options,header b,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{padding:20px 0;border-bottom:1px solid var(--line)}header b{font:italic 25px Georgia}header svg{width:34px}button,textarea{font:inherit;color:inherit;background:none;border:0;padding:0}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:2px solid #b27938;outline-offset:3px}
+nav button,.note,footer,.tools button{font:14px/1.5 Arial;color:var(--muted)}nav button{display:flex;gap:7px;align-items:center;padding:8px}nav svg,.tools svg{width:20px}nav button:hover,.tools button:hover{text-decoration:underline;text-underline-offset:5px}
+main{display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:5vw;padding:4vh 1vw 4vh 0}
+small,.label{font:11px/1.5 Arial;text-transform:uppercase;letter-spacing:.19em;font-weight:600}
+h1,h2{font:normal clamp(52px,5.5vw,92px)/.99 Georgia;letter-spacing:-.058em;margin:18px 0 22px}h1 i{color:#497965}body.dusk h1 i{color:#f7c793}
+p{margin:12px 0 18px}.options{gap:6px;margin:0 0 26px}.options button{flex:1;display:grid;justify-items:center;padding:9px 0 7px;border:1px solid transparent;border-bottom:1px solid var(--line);font:15px Georgia}
+.options button[aria-pressed=true]{border-color:var(--ink);border-radius:50% 50% 3px 3px / 42% 42% 3px 3px;background:#98ab7820}
+.options svg{width:clamp(42px,4.2vw,65px);margin-bottom:4px;transition:transform .4s}.options button:hover svg{transform:rotate(12deg) scale(1.1)}
+textarea{display:block;width:100%;height:94px;border:1px solid var(--line);padding:13px;resize:vertical;margin:9px 0 14px;border-radius:5px;font-size:17px}textarea::placeholder{color:var(--muted);opacity:.8}
+.solid{width:100%;background:var(--ink);color:var(--paper);padding:14px 20px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;font-size:19px}.solid:hover{filter:brightness(1.16)}
+#garden{position:relative;aspect-ratio:1.16;overflow:hidden;border-radius:49% 49% 2px 2px / 34% 34% 2px 2px;isolation:isolate}
+canvas,#plants,#plants>svg{width:100%;height:100%;position:absolute;inset:0}#plants>svg{overflow:visible;pointer-events:none}
+.bud{position:absolute;transform:translate(-50%,-50%);border-radius:100%;aspect-ratio:1;min-width:39px}
+.bud svg{width:100%;display:block;transition:transform .45s}.bud:hover svg,.bud:focus-visible svg{transform:scale(1.16) rotate(5deg)}
+.sway{animation:wind 6s infinite alternate ease-in-out;transform-origin:50% 100%}
+@keyframes wind{from{transform:rotate(-4deg)}to{transform:rotate(5deg)}}
+@keyframes grow{0%{transform:scale(.06) rotate(-42deg)}100%{transform:scale(1)}}
+.new svg{animation:grow 1.55s ease-out both}
+.tools{margin:14px 0 0;justify-content:center;min-height:38px}.tools button{border:1px solid var(--line);border-radius:100%;width:36px;height:36px;font-size:20px}footer{border-top:1px solid var(--line);padding:17px 0 30px}.note{font-size:13px;margin-bottom:0}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);width:min(92vw,540px);padding:28px;max-height:85dvh;border-radius:6px}dialog::backdrop{background:#0b2126a6}dialog h2{font-size:38px;margin:24px 0}dialog p{overflow-wrap:anywhere;white-space:pre-wrap;font-size:24px}dialog button{padding:8px}dialog .entry{display:flex;align-items:center;width:100%;gap:15px;border-top:1px solid var(--line);text-align:left;padding:14px 0;overflow-wrap:anywhere}dialog svg{width:90px}.entry svg{width:50px;flex:none}.entry span{flex:1;min-width:0}
+[hidden]{display:none!important}.close{font:26px Arial;padding:0 8px}#message{min-height:20px}
+@media(max-width:850px){body{padding:0 5vw}main{display:flex;flex-direction:column;gap:18px;padding:20px 0}main section{width:100%;max-width:570px}header b{font-size:19px;gap:5px}header svg{width:25px}nav{gap:3px}nav button{font-size:13px;padding:7px 3px}header{padding:12px 0}h1{font-size:clamp(33px,8.5vw,48px);margin:5px 0 13px}h1 br{display:none}.options button{font-size:14px}.options{margin-bottom:18px}.tools{margin:7px 0 0}p{margin:10px 0}footer{font-size:12px}header b svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head>
+<body><header><b><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 38V16M20 35Q9 34 5 24Q15 23 20 35M20 30Q32 29 34 19Q24 19 20 30M20 18Q2 16 8 4Q15 3 16 10Q15 0 21 1Q27 2 24 10Q35 1 33 11Q31 18 20 18"/></svg>Ziqi Liu</b>
+<nav><button id="light"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M11 3A9 9 0 1 0 21 14A10 10 0 0 1 11 3Z"/></svg><span>Dusk</span></button><button id="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6Q7 2 2 4V19Q8 17 12 21Q16 17 22 19V4Q17 2 12 6V21"/></svg>My flowers</button></nav></header>
+<main><section><div id="garden"><canvas width="1600" height="1380" aria-hidden="true"></canvas><div id="plants"></div></div>
+<div class="tools"><button id="prev" aria-label="Previous meadow">←</button><span class="note" style="margin:0" id="hint">Choose a flower to read its memory</span><button id="next" aria-label="Next meadow">→</button></div></section>
+<section><small>Private herbarium</small><h1>The Emotional <br><i>Garden</i></h1><p>How are you feeling today?</p><div class="options" aria-label="Choose a feeling"></div>
+<form><div class="row"><label for="memory" class="label">A memory to keep</label><small id="count">0 / 180</small></div>
+<textarea id="memory" maxlength="180" required placeholder="Today I noticed…"></textarea>
+<button class="solid">Plant a flower <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15L15 3M4 3H15V14" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></form><p class="note" role="status" id="message">Your memories stay in this browser.</p></section></main>
+<footer><span>The Emotional Garden</span><span id="total"></span></footer>
+<dialog><div class="row"><small id="tag"></small><button class="close" aria-label="Close">×</button></div><div id="details"></div></dialog>
+<script>
+const $=s=>document.querySelector(s),key="zl-emotional-garden",moods=['Calm','Joy','Tenderness','Longing'],tones=[['#234da2','#9bcff2'],['#d98411','#ffdf69'],['#bc4160','#ffb6a8'],['#633e92','#d6ade8']];
+let selected=0,page=0,dusk=false,flowers=[],stored=true;
+try{let data=JSON.parse(localStorage.getItem(key));if(Array.isArray(data))flowers=data}catch{stored=false}
+const seeds=['A quiet train ride.','A table set for two.','A handwritten letter.','Rain on the window.','The sea before breakfast.','The first warm day.'].map((t,i)=>({t,m:i%4,example:true}));
+const random=n=>()=>{n=(1664525*n+1013904223)>>>0;return n/4294967296};
+function landscape(){
+ const ctx=$('canvas').getContext('2d'),r=random(75);
+ ctx.setTransform(2,0,0,2,0,0);
+ const grad=ctx.createLinearGradient(0,0,0,690);
+ (dusk?['#273153','#866987','#ffb887','#64526b','#253a40']:['#9ac6dc','#e2edf0','#ffedc0','#b4c383','#4b7259']).forEach((c,i)=>grad.addColorStop(i/4,c));
+ ctx.fillStyle=grad;ctx.fillRect(0,0,800,690);
+ function oval(x,y,w,h,c){ctx.fillStyle=c;ctx.beginPath();ctx.ellipse(x,y,w,h,0,0,Math.PI*2);ctx.fill()}
+ if(dusk)for(let i=0;i<120;i++)oval(800*r(),280*r(),.8,1,'#fffad5');
+ for(let k=0;k<4;k++)oval(555,144,94-14*k,94-14*k,k===3?'#fff5cb':'#ffefbd26');
+ for(let i=0;i<36;i++)oval(800*r(),80+r()*200,r()*124,2+r()*6,'#fff9e82b');
+ for(let i=0;i<5;i++){
+ const x=245+i*32,y=119+Math.sin(i*2)*18;
+ ctx.strokeStyle=dusk?'#ffecc9':'#476974';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-8,y-3);ctx.quadraticCurveTo(x-2,y-4,x,y+2);ctx.quadraticCurveTo(x+2,y-4,x+8,y-5);ctx.stroke()
+ }
+ const hill=(x,k)=>290+53*k+Math.sin(x/126+1.8*k)*46+Math.cos(x/64+k)*14;
+ for(let k=0;k<5;k++){
+ ctx.fillStyle=(dusk?['#917383','#6d6079','#4a5267','#394e52','#263e42']:['#99b7b1','#7da694','#b4c477','#8aa964','#638858'])[k];
+ ctx.beginPath();ctx.moveTo(0,690);for(let x=0;x<=800;x+=2)ctx.lineTo(x,hill(x,k)+r()*1.8);ctx.lineTo(800,690);ctx.fill();
+ if(k===1)for(let x of [68,81,114,627,652,670,715]){let y=hill(x,k),h=24+r()*45;oval(x,y-h+7,6+r()*5,h,dusk?'#414357':'#497561')}
+ if(k>1)for(let j=0;j<1600;j++){let x=800*r(),y=hill(x,k)+r()*130;oval(x,y,1+r()*3,.4+r()*1.5,r()<.5?'#fff3a340':'#14391c20')}
+ }
+ for(let j=0;j<1650;j++){
+ let x=r()*800,y=560+r()*190,h=16+r()*130;
+ ctx.lineWidth=r()*2+.45;ctx.strokeStyle=(dusk?['#253c48','#697157','#396058']:['#486947','#a9b870','#52794a','#c1bd77'])[j%3];ctx.globalAlpha=.72;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+6,y-h*.6,x-15+r()*30,y-h);ctx.stroke();
+ if(j%7===0)oval(x,y-h,1+r()*3,2+r()*4,['#ffe9b3','#f4bd58','#d6ddeb'][j%3])
+ }
+ ctx.globalAlpha=1;const pixels=ctx.getImageData(0,0,1600,1380),p=pixels.data;
+ for(let j=0;j<p.length;j+=4){let v=(r()-.5)*17;p[j]+=v;p[j+1]+=v;p[j+2]+=v}ctx.putImageData(pixels,0,0)
 }
-function readFlower(i){selected=i;let f=seeds.concat(flowers)[i];$('dialog small').textContent=moods[f.m];$('dialog h2').textContent=f.t;$('#remove').hidden=i<6;$('dialog').showModal()}
-$('#plant').onclick=()=>{let t=$('#memory').value.trim();if(!t){$('#memory').focus();return}flowers.push({t,m});if(!save(flowers))$('#privacy').textContent='Session only. Browser storage is unavailable.';$('#memory').value='';render();readFlower(flowers.length+5)};
-$('#close').onclick=()=>$('dialog').close();$('#remove').onclick=()=>{flowers.splice(selected-6,1);save(flowers);render();$('dialog').close()};controls();render()
-</script></html>
+function bloom(m,id){
+ const r=random(id*721+18),[deep,pale]=tones[m],n=[7,16,6,10][m],w=[26,10,33,16][m];
+ let s='<svg viewBox="-68 -68 136 136" aria-hidden="true">';
+ for(let layer=0;layer<2;layer++)for(let j=0;j<n;j++){
+ const a=j*360/n+layer*180/n+r()*9,h=47+r()*13;
+ s+='<g transform="rotate('+a+') scale('+(layer?.76:1)+')"><path d="M0 0 C-'+w+' -18 -'+w+' -'+(h+8)+' 0 -'+(h-3)+' C'+w+' -'+(h+6)+' '+w+' -15 0 0" fill="'+(layer?deep:pale)+'" opacity="'+(.68+r()*.26)+'"/>';
+ for(let k=-1;k<=1;k++)s+='<path d="M0 -7 Q'+(k*w*.55)+' -27 '+(k*w*.32)+' -'+(h-9)+'" fill="none" stroke="'+(layer?pale:deep)+'" opacity=".42" stroke-width=".85"/>';
+ s+='</g>'
+ }
+ s+='<circle r="14" fill="#6d4228"/>';
+ for(let i=0;i<66;i++){let d=1.65*Math.sqrt(i),a=i*2.4;s+='<circle cx="'+Math.cos(a)*d+'" cy="'+Math.sin(a)*d+'" r="1.7" fill="'+['#fbe5a3','#d68a28','#f8bf49'][i%3]+'"/>'}
+ return s+'</svg>'
+}
+const slots=[[18,39,16],[39,55,15],[62,43,19],[83,56,15],[24,70,17],[63,74,14],[44,30,16],[78,28,14],[46,79,17]];
+function render(fresh=false){
+ let all=seeds.concat(flowers),pages=Math.ceil(all.length/9);
+ page=Math.min(page,pages-1);
+ const visible=all.slice(page*9,page*9+9);
+ let stems='',buttons='';
+ visible.forEach((f,j)=>{
+ let i=page*9+j,[x,y,size]=slots[j],h=690-y*6.9,s=j%2?1:-1;
+ stems+='<g transform="translate('+x*8+' '+y*6.9+') scale('+s+' 1)"><path d="M0 0 Q-57 '+(h/2)+' 9 '+(h+15)+'" stroke="#365838" fill="none" stroke-width="4"/>';
+ for(let a=0;a<3;a++){
+ let d=h*(.32+a*.24);
+ stems+='<g transform="translate('+(-20+3*a)+' '+d+') scale('+(a%2?-1:1)+' 1)"><path d="M0 0 Q-29 -62 -89 -64 Q-74 0 0 0" fill="'+(a%2?'#42663d':'#577e40')+'"/><path d="M0 0 Q-51 -23 -85 -62" fill="none" stroke="#b3b96a" stroke-width="1.4"/></g>'
+ }
+ stems+='</g>';
+ buttons+='<button aria-label="'+moods[f.m]+' flower '+(i+1)+'" class="bud'+(fresh&&i===all.length-1?' new':'')+'" style="left:'+x+'%;top:'+y+'%;width:'+size+'%" onclick="readFlower('+i+')"><div class="sway" style="animation-delay:-'+i*1.36+'s">'+bloom(f.m,i)+'</div></button>'
+ });
+ $('#plants').innerHTML='<svg viewBox="0 0 800 690" aria-hidden="true">'+stems+'</svg>'+buttons;
+ $('#prev').hidden=$('#next').hidden=pages===1;
+ $('#hint').textContent=pages===1?'Choose a flower to read its memory':'Meadow '+(page+1)+' of '+pages;
+ $('#prev').disabled=page===0;$('#next').disabled=page===pages-1;
+ $('#total').textContent=flowers.length+' planted by you · 6 examples'
+}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify(flowers));stored=true}catch{stored=false}
+ $('#message').textContent=stored?'Your memories stay in this browser.':'Storage unavailable. Changes only last until you leave.'
+}
+const dialog=$('dialog'),details=$('#details');
+function openDialog(tag){$('#tag').textContent=tag;if(!dialog.open)dialog.showModal();dialog.scrollTop=0}
+function readFlower(i){
+ const f=seeds.concat(flowers)[i];
+ details.innerHTML=bloom(f.m,i)+'<p></p><div class="row"><button id="return">Back to garden</button><button id="remove">Remove</button></div>';
+ $('#details p').textContent=f.t;
+ $('#return').onclick=()=>{page=Math.floor(i/9);dialog.close();render()};
+ $('#remove').hidden=!!f.example;
+ $('#remove').onclick=()=>{
+  $('#remove').textContent='Confirm removal';
+  $('#remove').onclick=()=>{flowers.splice(i-6,1);persist();dialog.close();render()}
+ };
+ openDialog(moods[f.m]+(f.example?' · Example':f.date?' · '+f.date:''))
+}
+$('#book').onclick=()=>{
+ details.innerHTML='<h2>My flowers</h2>';
+ if(!flowers.length)details.insertAdjacentHTML('beforeend','<p>Your first flower will appear here.</p>');
+ flowers.forEach((f,j)=>{
+ const b=document.createElement('button');b.className='entry';b.innerHTML=bloom(f.m,j+6)+'<span></span>';b.lastChild.textContent=f.t;b.onclick=()=>readFlower(j+6);details.append(b)
+ });
+ openDialog('Private herbarium')
+};
+$('.close').onclick=()=>dialog.close();
+$('.options').innerHTML=moods.map((m,i)=>'<button aria-pressed="'+(i===0)+'">'+bloom(i,i)+m+'</button>').join('');
+[...$('.options').children].forEach((el,i)=>el.onclick=()=>{selected=i;for(let b of $('.options').children)b.setAttribute('aria-pressed',String(b===el))});
+$('#light').onclick=()=>{dusk=!dusk;document.body.classList.toggle('dusk',dusk);$('#light span').textContent=dusk?'Daylight':'Dusk';landscape()};
+$('#next').onclick=()=>{page++;render()};$('#prev').onclick=()=>{page--;render()};
+const input=$('#memory');
+input.oninput=()=>{$('#count').textContent=input.value.length+' / 180';input.setCustomValidity('')};
+$('form').onsubmit=e=>{
+ e.preventDefault();let t=input.value.trim();if(!t){input.setCustomValidity('Write a memory first.');input.reportValidity();return}
+ flowers.push({m:selected,t,date:new Date().toLocaleDateString('en-GB',{month:'short',day:'numeric',year:'numeric'})});
+ persist();input.value='';input.oninput();page=Math.floor((flowers.length+5)/9);render(true);
+ if(stored)$('#message').textContent='Your '+moods[selected].toLowerCase()+' flower is here. Saved in this browser.';
+ if($('#garden').getBoundingClientRect().top<0)$('#garden').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth',block:'center'})
+};
+page=Math.floor((flowers.length+5)/9);landscape();render();
+</script></body></html>
