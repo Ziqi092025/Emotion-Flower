@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>情绪花园 · 刘子琪</title><style>
+<title>情绪花园</title><style>
 *{box-sizing:border-box}body{--ink:#254f43;--paper:#fcfaf1;--line:#bbc5ae;--muted:#53685c;margin:0 auto;padding:0 4vw;background:var(--paper);color:var(--ink);font:18px/1.45 Georgia,serif;max-width:1800px}
 body.dusk{--ink:#f4e7c9;--paper:#202e38;--line:#687279;--muted:#d0cfbd}
 header,nav,.row,footer,.options,header b,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -27,7 +27,7 @@ dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);wid
 @media(max-width:850px){body{padding:0 5vw}main{display:flex;flex-direction:column;gap:18px;padding:20px 0}main section{width:100%;max-width:570px}header b{font-size:19px;gap:5px}header svg{width:25px}nav{gap:3px}nav button{font-size:13px;padding:7px 3px}header{padding:12px 0}h1{font-size:clamp(33px,8.5vw,48px);margin:5px 0 13px}h1 br{display:none}.options button{font-size:14px}.options{margin-bottom:18px}.tools{margin:7px 0 0}p{margin:10px 0}footer{font-size:12px}header b svg{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 h1,h2,header b{font-family:"Songti SC","Noto Serif CJK SC",serif;letter-spacing:.045em;line-height:1.25;font-style:normal}h1 i{font-style:normal}h2{font-size:34px}textarea{font-size:16px}.note,.label,small{font-size:13px}footer{font-size:12px}</style></head>
-<body><header><b><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 38V16M20 35Q9 34 5 24Q15 23 20 35M20 30Q32 29 34 19Q24 19 20 30M20 18Q2 16 8 4Q15 3 16 10Q15 0 21 1Q27 2 24 10Q35 1 33 11Q31 18 20 18"/></svg>刘子琪</b>
+<body><header><b><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 38V16M20 35Q9 34 5 24Q15 23 20 35M20 30Q32 29 34 19Q24 19 20 30M20 18Q2 16 8 4Q15 3 16 10Q15 0 21 1Q27 2 24 10Q35 1 33 11Q31 18 20 18"/></svg>情绪花园</b>
 <nav><button id="light"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6" fill="none"><path d="M11 3A9 9 0 1 0 21 14A10 10 0 0 1 11 3Z"/></svg><span>黄昏</span></button><button id="book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 6Q7 2 2 4V19Q8 17 12 21Q16 17 22 19V4Q17 2 12 6V21"/></svg>我的花</button></nav></header>
 <main><section><div id="garden"><canvas width="1600" height="1380" aria-hidden="true"></canvas><div id="plants"></div></div>
 <div class="tools"><button id="prev" aria-label="上一片花田">←</button><span class="note" style="margin:0" id="hint">点一朵花，读一段回忆</span><button id="next" aria-label="下一片花田">→</button></div></section>
